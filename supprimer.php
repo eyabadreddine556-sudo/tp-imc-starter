@@ -1,8 +1,15 @@
 <?php
 require_once 'connexion.php';
- 
-// TODO 1 (Ex 7) : Vérifier si $_GET['id'] existe et est un entier valide
- 
-// TODO 2 (Ex 7 & 8) : Préparer et exécuter la requête DELETE FROM mesures WHERE id = :id
- 
-// TODO 3 (Ex 7) : Rediriger vers index.php avec header()
+
+// 1. Vérifier que l'id existe et que c'est un entier valide
+if (isset($_GET['id']) && filter_var($_GET['id'], FILTER_VALIDATE_INT) !== false) {
+    $id = (int)$_GET['id'];
+
+    // 2. Supprimer la mesure avec une requête préparée
+    $stmt = $pdo->prepare("DELETE FROM mesures WHERE id = :id");
+    $stmt->execute([':id' => $id]);
+}
+
+// 3. Rediriger vers index.php
+header('Location: index.php');
+exit;
